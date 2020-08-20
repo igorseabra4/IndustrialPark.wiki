@@ -1,4 +1,3 @@
-{{EssentialsSeriesBox}}
 Welcome to the start of the Essential Series modding tutorials! My goal with this series is to start at a beginner level (zero knowledge) of modding and progress into all kinds of useful things for modding the game. Although the information in the series will be based mostly on Battle For Bikini Bottom, a lot of it is the same for modding of The SpongeBob SquarePants Movie, Scooby-Doo: Night of 100 Frights, The Incrediblse and Rise of the Underminer as the five games were built on the same engine, and I will try to point out any differences between them.
 
 If you do not understand something in the tutorials, you are stuck or need help with something, or would like to know something not covered in the tutorials, you can ask for help in the Discussion for one of the pages, or in the Modding Discord server (link to the server on the navigation bar to the left of the page).
