@@ -1,0 +1,412 @@
+'''Industrial Park''' is a tool made by community member [[User:igorseabra4|igorseabra4]] in C# using SharpDX. It is an editor capable of opening a number of [[HIP|HIP/HOP files]] and display the level, with models and textures for level and objects, as well as edit some of the [[asset]] types in Battle For Bikini Bottom, The SpongeBob SquarePants Movie, Scooby-Doo: Night of 100 Frights, The Incredibles and The Incredibles: Rise of the Underminer for all platforms (except the point-and-click PC versions of the SpongeBob games).
+
+This tool is based off from, and shares a lot of its source code with another one of the creator's tools: [https://info.sonicretro.org/Heroes_Power_Plant Heroes Power Plant], a tool to edit levels in [https://info.sonicretro.org/Sonic%20Heroes Sonic Heroes]. Being also based on the RenderWare engine, both games share their model format. It also gave Industrial Park the convention of being named after a level in the game. Industrial Park uses [https://www.gtagarage.com/mods/show.php?id=26916 TxdGen] for converting textures and [https://github.com/losnoco/vgmstream vgmstream] for previewing sounds.
+
+The program is still under development, so features are still planned, and it is possible that functions of the tool don't work as expected.
+
+[[File:Industrial Park Screenshot1.png|450px]] [[File:Industrial Park Screenshot2.png|450px]]
+
+==Usage==
+To learn to use Industrial Park, please follow the Essential Series of modding tutorials, starting with the [[Introduction To Modding]] page. Most of the information in the first few pages is related to using the tool, such as [[Industrial Park Basics]] and [[Editing Assets]].
+
+==Asset Types==
+The following table shows the current status of each asset type for Industrial Park. Some are editable, some can be used only for display, and some must be edited externally. The table also shows if copying and pasting the asset to a different platform/game it was originally from is supported or not.
+
+{| class="wikitable sortable"
+|+
+! Asset
+! Status
+! Info
+! Cross-Version Copy
+|-
+| align=center | [[ALST]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[ANIM]]
+|| <span style="color:#007F00">Edit</span>
+|| ANIM editor is very rudimentary as not all is known about the format.
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[ATBL]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[BOUL]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[BSP]], [[JSP]]
+|| <span style="color:#FF7F00">Edit</span>, <span style="color:#0000FF">Display</span>
+|| BSP and JSP models will be displayed in the world. Industrial Park's BSP/JSP editor allows you to:
+* Edit individual mesh colors, material names and atomic flags (JSP only).
+* Edit individual sections and settings in JSPINFO asset.
+* Use the Export function to export the model to one of the Assimp formats. OBJ or DAE are recommended. This might not work on all models; it has a higher change of working on Xbox files. It can also be exported as a raw BSP (BSP assets) or DFF (JSP assets).
+* Import function grayed out as it hasn't been implemented yet.
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[BUTN]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[CAM]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display as widget</span>
+|| The view button will place Industrial Park's view in the exact position the camera assumes ingame. The internal editor features functions to get the position and direction of the camera from Industrial Park's view. Be careful not to click these buttons when the view is not where you want the camera to be!
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[CNTR]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[COLL]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[COND]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[CRDT]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[CSN]]
+|| <span style="color:#FF0000">Extract only</span>
+||
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[CSNM]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[DPAT]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[DSCO]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[DSTR]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[DUPC]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">No</span>
+|-
+| align=center | [[DYNA]]
+|| <span style="color:#FF7F00">Edit</span>, <span style="color:#0000FF">Display as widget</span>
+|| Allows editing of all DYNA types in BFBB and some from the other games. Has a generic editor for unsupported types.
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[EGEN]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[ENV]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[FLY]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Live preview</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[FOG]]
+|| <span style="color:#007F00">Edit</span>
+|| 
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[GRUP]]
+|| <span style="color:#007F00">Edit</span>
+|| Editor has feature to add all selected assets to group.
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[GUST]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[HANG]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[JAW]]
+|| <span style="color:#007F00">Edit</span>
+|| The SND/SNDS editor has a function to import external JAW data from a file for that sound and send it to the JAW asset.
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[LITE]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display as widget</span>
+|| 
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[LKIT]]
+|| <span style="color:#007F00">Edit</span>
+|| 
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[LOBM]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[LODT]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[MAPR]]
+|| <span style="color:#007F00">Edit</span>
+|| 
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[MINF]]
+|| <span style="color:#0000FF">Use for display</span>, <span style="color:#FF0000">limited editing</span>
+|| Doesn't allow you to edit all fields yet, but they will be used to find a MODL to display assets as.
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[MODL]]
+|| <span style="color:#FF7F00">Edit</span>, <span style="color:#0000FF">Display</span>
+|| Assets with references to MINF or MODL will be displayed as that model in the world. Industrial Park's MODL editor is similar to the BSP/JSP editor and allows you to:
+* Edit individual mesh colors, material names and atomic flags.
+* Use the Export function to export the model to one of the Assimp formats. OBJ or DAE are recommended. This might not work on all models; it has a higher change of working on Xbox files. It can also be exported as a raw BSP (BSP assets) or DFF (JSP assets).
+* Use the Import function to select a model file to import. Industrial Park uses Assimp for model importing, so DFFs will be imported as they are, while other formats will be converted to DFF - using either OBJ or FBX is recommended. This does not work with rigged models and any rigging present in the files will be discarded during the conversion.
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[MRKR]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display as widget</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[MVPT]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display as widget</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[NPC]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[PARE]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[PARP]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[PARS]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[PEND]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[PICK]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Use for display</span>
+|| PKUP assets will try to find their models from the references in the PICK asset, so for that, boot.hip must be opened in an Archive Editor. Otherwise, the PKUPs will be displayed as widgets.
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[PIPT]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[PKUP]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[PLAT]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[PLYR]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display as widget</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[PORT]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[PRJT]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[RWTX]]
+|| <span style="color:#FF7F00">Edit</span>, <span style="color:#0000FF">Display</span>
+|| Industrial Park's RWTX editor allows you to:
+* Edit the texture's filtering mode (mipmapping)
+* Edit the texture's addressing mode (wrap, tile, clamp, mirror)
+* Import an image to overwrite the texture. Supported formats: BMP, GIF, EXIF, JPG, PNG, TIFF and RWTEX
+* Export the image as RWTEX (which can be imported in Magic.TXD)
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[SCRP]]
+|| <span style="color:#007F00">Edit</span>
+|| Uses the [[#Link List Editor|Link List Editor]] for timed links.
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[SDFX]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display as widget</span>
+|| SDFX assets a minimum and a maximum radius. These values are collected from the SDFX's SGRP reference. The maximum will be only displayed if the asset is selected.
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[SFX]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display as widget</span>
+|| SFX assets have a minimum and a maximum radius. The maximum will be only displayed if the asset is selected.
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[SGRP]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[SHDW]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[SHRP]]
+|| <span style="color:#007F00">Edit</span>
+|| Allows editing of entries of types 3, 4, 5, 6, 8 and 9 for BFBB and TSSM.
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[SIMP]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[SND]], [[SNDS]]
+|| <span style="color:#FF7F00">Import raw</span>, <span style="color:#0000FF">Play</span>
+|| When importing an SND or SNDS asset, you have two choices:
+* Trim the sound's header and send it to the SNDI asset. This will cut the header from your data and send it to the SNDI asset, which holds the headers of SND and SNDS.
+* Import the sound's data as it is. This will not mess with the SNDI asset.
+The SND/SNDS editor also includes a function to import external [[JAW]] data and automatically send it to the JAW asset.
+The SND/SNDS editor can play sounds in GameCube (Scooby or BFBB) and Xbox (all games) archives.
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[SNDI]]
+|| <span style="color:#007F00">Edit</span>
+||
+* The SNDI asset can be edited individually, and can also be updated automatically from a SND or SNDS import.
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[SPLN]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display as spline</span>
+||
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[SURF]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[TEXT]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[TIMR]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[TPIK]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Use for display</span>
+|| DYNA pickups will try to find their models from the references in the TPIK asset, so for that, boot.hip must be opened in an Archive Editor. Otherwise, the DYNAs will be displayed as widgets.
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[TRCK]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+|| The TRCK editor is actually just the SIMP editor.
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[TRIG]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display as widget</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[UI]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model/texture</span>
+|| Texture UIs display properly, model UIs are slightly off.
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[UIFT]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model/texture</span>
+|| Texture UIs display properly, model UIs are slightly off, displaying as text is not supported yet.
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[VIL]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display from model</span>
+||
+|| <span style="color:#007F00">Yes</span>
+|-
+| align=center | [[VILP]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[VOLU]]
+|| <span style="color:#007F00">Edit</span>
+||
+|| <span style="color:#FF0000">No</span>
+|-
+| align=center | [[WIRE]]
+|| <span style="color:#007F00">Edit</span>, <span style="color:#0000FF">Display as wireframe model</span>
+||
+|| <span style="color:#FF0000">No</span>
+|}
+
+* Cross-version copy/paste of all other asset types is not supported.
+* Assets which [[links]] (but not other fields) can be edited: [[CCRV]], [[DTRK]], [[GRSM]], [[NGMS]], [[PGRS]], [[RANM]], [[SLID]], [[SSET]], [[SUBT]], [[TRWT]], [[UIM]], [[ZLIN]].
+* Assets which editing internally is not supported: [[ATKT]], [[BINK]], [[CSSS]], [[CTOC]], [[DEST]], [[MPHT]], [[NPCS]], [[ONEL]], [[RAW]], [[SPLP]], [[TEXS]].
+* Many of the assets (such as FOG) have values which are RGBA colors. In those asset editors, click the <nowiki>[...]</nowiki> button next to the color value to show a color picker.
+* Note: this table applies only for Battle For Bikini Bottom; some asset types have different formats through the games and are not supported.
+
+==Research/Advanced==
+This is a tab in Industrial Park with tools that don't fit elsewhere in the program. It's recommended to only use these tools without any Archive Editor window open.
+
+===Asset ID Generator===
+On this window, each line typed into the top text box will be run through the BKRD hash algorithm and an asset ID will be generated from it in the bottom text box.
+
+===Event Search===
+Use Choose Root Directory to pick a folder; all HIP/HOP files in the folder and any subfolders will be included in the event search. Click Perform Search and all events which match the set filters found in any of the files will be logged. You can filter the asset types of the sender and reciever assets (Null allows for any) and the events which are recieved and sent in each link (Unknown allows for any). For example: if you leave sender asset as TRIG, target asset as Null, recieve event as Unknown and target event as Enable, you will be returned all links which are sent from TRIGs to any assets which have Enable as the event being sent in any HIP/HOPs in the folder you choose.
+
+===DYNA Search===
+Use Choose Root Directory to pick a folder; all HIP/HOP files in the folder and any subfolders will be included in the DYNA search. Click Perform Search and all DYNAS found in any of the files will be logged.
+
+==External Links==
+* [https://github.com/igorseabra4/IndustrialPark/releases Get Industrial Park]
+* [https://github.com/igorseabra4/IndustrialPark Source code on GitHub]
+* [https://www.youtube.com/playlist?list=PLrfzuz7Y9bXaxsjSVPF0ocihHd4SUiQwf Playlist of video tutorials covering various subjects, including Industrial Park]
+* [https://github.com/igorseabra4/IndustrialPark-EditorFiles IndustrialPark-EditorFiles], the repository with archives for enemies, common assets, NPCs and some other things that are useful for level editing and [[Asset porting|asset porting]]
+[[Category:Modding]] [[Category:Tools]]
