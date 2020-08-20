@@ -1,7 +1,6 @@
-{| class="wikitable" style="float:right"
-! style="font-size:1.5em" | [[Industrial Park]]
-|-
-|
+__NOTOC__
+=== [[Industrial Park]] ===
+=== Modding Guides ===
 # [[Introduction To Modding|Introduction]]
 # [[Industrial Park Basics]]
 # [[Editing Assets]]
@@ -9,14 +8,12 @@
 # [[Links]]
 # [[Dispatchers]]
 # [[Tikis and Enemies]]
-|-
-|
+=== In-Depth Guides ===
 * [[Sound and Music]]
 * [[Extracting Models]]
 * [[Custom Models|Custom Models/Textures]]
 * [[Custom Animations]]
-|-
-|
+=== Asset Guides ===
 * [[Boulders]]
 * [[Buttons]]
 * [[Cameras]]
@@ -34,7 +31,5 @@
 * [[Timers]]
 * [[Triggers]]
 * [[User Interfaces]]
-|-
-|
+=== Other ===
 * [[Porting a GameCube level to Xbox]]
-|}
